@@ -139,6 +139,8 @@ The installer:
 
 **To update, run the same command again.** When your library is already current, only the app is downloaded.
 
+**On a slow or unreliable connection**, the installer rides out dropped and stalled transfers by resuming where they stopped. If it does give up, run the same command again: finished parts are kept (in `~/Library/Caches/FluteBook-install`), so nothing is downloaded twice. Your installed app isn't touched until everything has downloaded and checked out.
+
 <details>
 <summary><b>Manual install</b></summary>
 

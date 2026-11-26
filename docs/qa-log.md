@@ -52,6 +52,7 @@ built-in display only, app never activated (automation driver + `screencapture -
 | 45 | Playback | Without accompaniment, ensemble parts played on through silent trailing bars (delaying "Up next") | P2 | ends one beat after the last flute note |
 | 46 | Playlists | Auto-advance stopped on PDF-only entries | P2 | skips them (⏭ still visits them) |
 | 47 | Permissions | Mic prompt text mentioned only Follow | P3 | names Follow and Play to search |
+| 48 | Installer | A fresh install over a slow line failed after ~3.5 h: a dropped connection mid-part restarted nothing and the temp folder was wiped, so a rerun began from zero | P1 | downloads resume (own retry loop, `-C -`, stall timeout) into a persistent cache keyed by checksum; nothing installed until everything verifies. Tested locally against a fault-injecting server with the real release files (drops, stall, corruption, kill + rerun, stale cache, permanent failure) |
 | 35 | Play to search | Variant arrangements' openings not indexed; ties ranked obscure tunes first | P2 | all versions indexed; popularity breaks ties |
 
 ## Verified flows (automation)
