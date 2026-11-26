@@ -15,4 +15,4 @@ tools/mnt/
 *.sqlite-wal
 .DS_Store
 .pytest_cache/
-dist/
+/dist/
