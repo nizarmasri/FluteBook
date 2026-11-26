@@ -36,8 +36,8 @@ targets:
       path: FluteBookApp/Info.plist
       properties:
         CFBundleDisplayName: FluteBook
-        CFBundleShortVersionString: "1.1"
-        CFBundleVersion: "2"
+        CFBundleShortVersionString: "1.1.1"
+        CFBundleVersion: "3"
         LSApplicationCategoryType: public.app-category.music
         NSMicrophoneUsageDescription: FluteBook listens to your flute to follow you through the score (Follow) and to find a tune from the notes you play (Play to search).
         NSHumanReadableCopyright: Personal use. Music data from PDMX (CC-BY 4.0), The Session (ODbL) and IMSLP metadata.
