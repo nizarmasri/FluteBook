@@ -3,6 +3,8 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var app
+    /// Set when shown as a sheet inside the main window (the Settings window from the menu bar has its own close button).
+    var onDone: (() -> Void)? = nil
 
     var body: some View {
         @Bindable var s = app.settings
@@ -28,6 +30,10 @@ struct SettingsView: View {
                 Picker("Score view for new pieces", selection: $s.defaultView) {
                     Text("Two pages").tag("spread"); Text("Scroll").tag("scroll")
                 }
+                Picker("Note names", selection: $s.latinNoteNames) {
+                    Text("C D E F G A B").tag(false)
+                    Text("Do Re Mi Fa Sol La Si").tag(true)
+                }
             }
             Section("Library") {
                 LabeledContent("Pieces", value: app.totalWorks.formatted())
@@ -37,6 +43,16 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 520, height: 520)
+        .frame(width: 520, height: onDone == nil ? 560 : 520)
+        .safeAreaInset(edge: .bottom) {
+            if let onDone {
+                HStack {
+                    Spacer()
+                    Button("Done", action: onDone).keyboardShortcut(.defaultAction).controlSize(.large)
+                }
+                .padding(.horizontal, 20).padding(.vertical, 12)
+                .background(.bar)
+            }
+        }
     }
 }

@@ -75,6 +75,7 @@ struct FluteKeysView: View {
 }
 
 struct FingeringPanel: View {
+    @Environment(AppModel.self) private var app
     let midi: Int?
     var onClose: () -> Void
 
@@ -88,9 +89,10 @@ struct FingeringPanel: View {
             }
             if let midi {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(Pitch.name(midi, preferFlats: false)).font(DS.title(30)).foregroundStyle(DS.ink)
-                    if Pitch.name(midi, preferFlats: true) != Pitch.name(midi, preferFlats: false) {
-                        Text("/ " + Pitch.name(midi, preferFlats: true)).font(.system(size: 15)).foregroundStyle(DS.muted)
+                    let n = app.settings.noteNaming
+                    Text(Pitch.name(midi, preferFlats: false, naming: n)).font(DS.title(30)).foregroundStyle(DS.ink)
+                    if Pitch.name(midi, preferFlats: true, naming: n) != Pitch.name(midi, preferFlats: false, naming: n) {
+                        Text("/ " + Pitch.name(midi, preferFlats: true, naming: n)).font(.system(size: 15)).foregroundStyle(DS.muted)
                     }
                 }
                 if let e = Fingerings.shared.entry(midi) {

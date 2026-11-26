@@ -120,7 +120,7 @@ struct PieceScreen: View {
         var parts: [String] = []
         if model.sourcePDF != nil { parts.append("Converted from PDF") }
         if !model.composer.isEmpty { parts.append(model.composer) }
-        if let v = model.version { parts.append(v.key) }
+        if let v = model.version { parts.append(Pitch.keyName(v.key, naming: app.settings.noteNaming)) }
         return parts.joined(separator: " · ")
     }
 
@@ -232,6 +232,17 @@ struct TransportBar: View {
             .help(model.mode == .follow ? "Start listening (Space)" : "Play / pause (Space)")
             .accessibilityLabel(model.isPlaying || model.isFollowing ? "Pause" : (model.mode == .follow ? "Listen" : "Play"))
 
+            Button { model.restartFromBeginning() } label: {
+                Image(systemName: "arrow.counterclockwise")
+                    .font(.system(size: 14, weight: .semibold))
+                    .frame(width: 32, height: 32)
+                    .background(DS.ink.opacity(0.06), in: Circle())
+                    .foregroundStyle(DS.ink)
+            }
+            .buttonStyle(.plain)
+            .help("Back to the beginning (R)")
+            .accessibilityLabel("Back to the beginning")
+
             QueueControls()
 
             pill {
@@ -326,6 +337,8 @@ struct MoreMenu: View {
                 Divider()
                 Button("Score PDFs on IMSLP") { app.path.append(.imslp(model.work.id)) }
             }
+            Divider()
+            Button("Settings…") { app.showSettingsSheet = true }
             if let v = model.version {
                 Divider()
                 Text("\(v.originLabel) · \(v.sourceLabel)")
@@ -343,7 +356,7 @@ struct MoreMenu: View {
     }
 
     private func versionTitle(_ v: VersionInfo) -> String {
-        var s = "\(v.originLabel) · \(v.key)"
+        var s = "\(v.originLabel) · \(Pitch.keyName(v.key, naming: app.settings.noteNaming))"
         if v.bars > 0 { s += " · \(v.bars) bars" }
         return s + " · \(v.sourceLabel)"
     }
@@ -377,6 +390,7 @@ struct TempoPopover: View {
 }
 
 struct TransposePopover: View {
+    @Environment(AppModel.self) private var app
     @Bindable var model: PieceModel
     private static let intervals = ["unison", "minor 2nd", "major 2nd", "minor 3rd", "major 3rd", "perfect 4th", "tritone",
                                     "perfect 5th", "minor 6th", "major 6th", "minor 7th", "major 7th", "octave"]
@@ -408,7 +422,8 @@ struct TransposePopover: View {
         return (t > 0 ? "Up " : "Down ") + (r == 0 ? "\(abs(t) / 12) octave\(abs(t) >= 24 ? "s" : "")" : Self.intervals[r] + (abs(t) > 12 ? " + octave" : ""))
     }
     private var rangeText: String {
-        let lo = Pitch.name(model.lowest), hi = Pitch.name(model.highest)
+        let n = app.settings.noteNaming
+        let lo = Pitch.name(model.lowest, naming: n), hi = Pitch.name(model.highest, naming: n)
         return model.outOfRange == 0 ? "Range \(lo)–\(hi): all on the flute" : "Range \(lo)–\(hi): \(model.outOfRange) notes outside the flute's range"
     }
 

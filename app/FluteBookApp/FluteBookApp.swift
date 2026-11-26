@@ -25,7 +25,7 @@ struct FluteBookApp: App {
             CommandMenu("Playback") {
                 let p = delegate.model.activePiece
                 Button("Play / Pause") { p?.togglePlay() }.disabled(p == nil)
-                Button("Back to the Beginning") { p?.restart() }.disabled(p == nil)
+                Button("Back to the Beginning") { p?.restartFromBeginning() }.disabled(p == nil)
                 Divider()
                 Button("Faster") { p?.nudgeTempo(1) }.disabled(p == nil)
                 Button("Slower") { p?.nudgeTempo(-1) }.disabled(p == nil)

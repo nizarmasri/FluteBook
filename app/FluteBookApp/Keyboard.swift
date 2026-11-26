@@ -93,7 +93,7 @@ enum KeyboardShortcuts {
         case "l": p.setMode(p.mode == .play ? .follow : .play)
         case "t": p.showTransposePopover.toggle()
         case "f": p.showFingering.toggle()
-        case "r": p.restart()
+        case "r": p.restartFromBeginning()
         case "[": p.setLoopStart()
         case "]": p.setLoopEnd()
         case "escape":

@@ -307,6 +307,13 @@ final class PieceModel {
         bridge.goto(page: 1)
     }
 
+    /// The restart button / R: back to the first bar; if the music was going, start again from there.
+    func restartFromBeginning() {
+        let wasPlaying = isPlaying, wasFollowing = isFollowing
+        restart()
+        if wasPlaying { play() } else if wasFollowing { startFollow() }
+    }
+
     private func finished() {
         isPlaying = false
         phase = .idle
@@ -511,7 +518,9 @@ final class PieceModel {
             "currentIndex": currentIndex ?? -1, "startIndex": startIndex ?? -1, "playing": isPlaying, "following": isFollowing,
             "phase": "\(phase)", "tempoFactor": settings.tempoFactor, "tempo": tempoLabel, "transpose": settings.transpose,
             "zoom": settings.zoom, "view": settings.viewMode, "mode": mode.rawValue, "loopA": loopA ?? -1, "loopB": loopB ?? -1,
-            "fingering": showFingering, "displayedMidi": displayedNote?.midi ?? -1, "layoutMs": layoutMs,
+            "fingering": showFingering, "displayedMidi": displayedNote?.midi ?? -1,
+            "displayedName": displayedNote.map { Pitch.name($0.midi, naming: app.settings.noteNaming) } ?? "",
+            "keyLabel": version.map { Pitch.keyName($0.key, naming: app.settings.noteNaming) } ?? "", "layoutMs": layoutMs,
             "followLost": followLost, "followLevel": followLevel, "accompaniment": hasAccompaniment,
             "outOfRange": outOfRange, "error": lastError ?? "", "favorite": app.isFavorite(work), "melody": settings.melody,
         ]

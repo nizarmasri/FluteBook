@@ -1,3 +1,5 @@
+import AppKit
+import FluteCore
 import Foundation
 import Observation
 
@@ -12,6 +14,8 @@ final class AppSettings {
     var appearance: String { didSet { defaults.set(appearance, forKey: "appearance"); Self.apply(appearance) } }
     var defaultView: String { didSet { defaults.set(defaultView, forKey: "defaultView") } }
     var builderPath: String { didSet { defaults.set(builderPath, forKey: "builderPath") } }
+    var latinNoteNames: Bool { didSet { defaults.set(latinNoteNames, forKey: "latinNoteNames") } }
+    var noteNaming: NoteNaming { latinNoteNames ? .latin : .letters }
 
     init(automation: Bool) {
         let d = automation ? (UserDefaults(suiteName: "com.nizarmasri.FluteBook.automation") ?? .standard) : .standard
@@ -23,6 +27,7 @@ final class AppSettings {
         appearance = d.string(forKey: "appearance") ?? "system"
         defaultView = d.string(forKey: "defaultView") ?? "spread"
         builderPath = d.string(forKey: "builderPath") ?? (NSHomeDirectory() + "/Projects/FluteBook/builder")
+        latinNoteNames = d.object(forKey: "latinNoteNames") as? Bool ?? false
         Self.apply(appearance)
     }
 

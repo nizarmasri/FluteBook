@@ -68,3 +68,21 @@ final class FollowTests: XCTestCase {
         XCTAssertEqual(f.state.index, tune.count - 1)
     }
 }
+
+final class NoteNamingTests: XCTestCase {
+    func testLatinNamesAndKeys() {
+        XCTAssertEqual(Pitch.name(69, naming: .latin), "La4")
+        XCTAssertEqual(Pitch.name(60, naming: .latin), "Do4")
+        XCTAssertEqual(Pitch.name(70, preferFlats: true, naming: .latin), "Si♭4")
+        XCTAssertEqual(Pitch.name(66, naming: .latin), "Fa♯4")
+        XCTAssertEqual(Pitch.name(67, naming: .letters), "G4")
+        XCTAssertEqual(Pitch.keyName("Bb major", naming: .latin), "Si♭ major")
+        XCTAssertEqual(Pitch.keyName("Bb major", naming: .letters), "B♭ major")
+        XCTAssertEqual(Pitch.keyName("F# minor", naming: .latin), "Fa♯ minor")
+        XCTAssertEqual(Pitch.keyName("D mixolydian", naming: .latin), "Re mixolydian")
+        XCTAssertEqual(Pitch.keyName("G", naming: .latin), "Sol")
+        XCTAssertEqual(Pitch.keyName("Eb", naming: .latin), "Mi♭")
+        XCTAssertEqual(Pitch.keyName("", naming: .latin), "")
+        XCTAssertEqual(Pitch.keyName("Atonal", naming: .latin), "Atonal", "words that merely start with A–G are left alone")
+    }
+}

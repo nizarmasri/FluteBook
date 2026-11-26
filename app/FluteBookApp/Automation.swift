@@ -95,7 +95,7 @@ final class AutomationDriver {
         case "play": try piece().play()
         case "pause": try piece().pause()
         case "togglePlay": try piece().togglePlay()
-        case "restart": try piece().restart()
+        case "restart": try piece().restartFromBeginning()
         case "tempo":
             let p = try piece()
             if let f = num("factor") { p.setTempo(f) } else { p.nudgeTempo(Int(num("steps") ?? 1)) }
@@ -122,6 +122,7 @@ final class AutomationDriver {
             if let v = num("getReadySeconds") { app.settings.getReadySeconds = v }
             if let v = num("countInBars") { app.settings.countInBars = Int(v) }
             if let v = str("appearance") { app.settings.appearance = v }
+            if let v = c["latinNotes"] as? Bool { app.settings.latinNoteNames = v }
         case "windowSize":
             guard let w = window, let s = w.screen else { throw Failure(description: "no window") }
             let size = CGSize(width: num("width") ?? 1280, height: num("height") ?? 800)
@@ -290,6 +291,7 @@ final class AutomationDriver {
             "playbackMenu": NSApp.mainMenu?.items.first(where: { $0.title == "Playback" })?.submenu?.items.map(\.title) ?? [], "resultCount": app.results.count,
             "routes": app.path.map { "\($0)" }, "sidebar": "\(String(describing: app.sidebar))", "toast": app.toast ?? "",
             "favorites": app.favoriteKeys.count, "recents": app.recentKeys.count, "conversion": app.conversion ?? "",
+            "latinNotes": app.settings.latinNoteNames, "settingsSheet": app.showSettingsSheet,
             "playlists": app.playlists.map { ["id": $0.id, "name": $0.name, "count": $0.count] },
             "queue": app.queue.map { ["playlist": $0.playlistID, "name": $0.name, "index": $0.index, "count": $0.works.count, "active": app.queueIsActive] as [String: Any] } ?? [:],
             "upNext": app.upNext.map { ["title": $0.work.title, "remaining": $0.remaining] as [String: Any] } ?? [:],

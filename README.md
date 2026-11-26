@@ -8,6 +8,7 @@ follows you through the microphone, and shows fingerings.
 ```sh
 curl -fsSL https://github.com/nizarmasri/FluteBook/releases/latest/download/install.sh | bash
 ```
+Run the same command again to update: it only downloads the app when your library is already current.
 This downloads the app and the music library (about 1.5 GB, unpacked to 2.1 GB), installs the app in ~/Applications and the
 library in ~/Library/Application Support/FluteBook, then opens FluteBook. Or download the files from the latest release yourself.
 
@@ -21,7 +22,9 @@ library in ~/Library/Application Support/FluteBook, then opens FluteBook. Or dow
 - **Open a piece** → Space to play (3 s get-ready + one-bar count-in). Pages turn by themselves (rolling two-page view):
   the next page is always already showing.
 - **Follow** (L): FluteBook listens to you instead of playing; the cursor waits for you.
+- ↺ (or R) goes back to the beginning; while playing it starts again from the top.
 - ↑ ↓ tempo · T transpose · F fingering · [ ] loop · ← → or a Bluetooth pedal to turn pages · ⌘/ all shortcuts.
+- **Settings**: the gear at the bottom of the sidebar (or ⌘,). Includes **Note names**: C D E or Do Re Mi.
 - **IMSLP pieces**: "Get the PDF from IMSLP" opens IMSLP inside the app; accept their notice, click a file — FluteBook keeps it.
   In My Music, **Make playable** reads the notes from a PDF (Audiveris), marks bars to double-check, and shows the PDF alongside.
 - **Import** MusicXML / MXL / ABC / MEI (⌘O or drag onto the window).

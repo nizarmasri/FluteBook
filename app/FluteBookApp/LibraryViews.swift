@@ -132,7 +132,7 @@ struct WorkRow: View {
                 }
                 Spacer(minLength: 12)
                 DifficultyDots(level: work.difficulty)
-                Text(work.key).font(DS.caption).foregroundStyle(DS.muted).frame(width: 84, alignment: .trailing).lineLimit(1)
+                Text(Pitch.keyName(work.key, naming: app.settings.noteNaming)).font(DS.caption).foregroundStyle(DS.muted).frame(width: 84, alignment: .trailing).lineLimit(1)
                 Text(formatDuration(work.seconds)).font(DS.caption.monospacedDigit()).foregroundStyle(DS.muted).frame(width: 38, alignment: .trailing)
                 if work.kind == .pdf || work.kind == .pdfOther {
                     Text("PDF").font(.system(size: 10, weight: .semibold)).foregroundStyle(DS.muted)
@@ -206,7 +206,7 @@ struct MelodyPanel: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
                         ForEach(Array(app.heardNotes.enumerated()), id: \.offset) { _, m in
-                            Text(Pitch.name(m)).font(.system(size: 12, weight: .semibold, design: .rounded))
+                            Text(Pitch.name(m, naming: app.settings.noteNaming)).font(.system(size: 12, weight: .semibold, design: .rounded))
                                 .padding(.horizontal, 8).padding(.vertical, 4)
                                 .background(DS.accent.opacity(0.14), in: Capsule())
                         }

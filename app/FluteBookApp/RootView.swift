@@ -33,7 +33,7 @@ struct RootView: View {
         }
         .animation(DS.motion, value: app.toast)
         .tint(DS.accent)
-        .sheet(isPresented: $app.showSettingsSheet) { SettingsView().environment(app) }
+        .sheet(isPresented: $app.showSettingsSheet) { SettingsView(onDone: { app.showSettingsSheet = false }).environment(app) }
         .alert(promptTitle, isPresented: Binding(get: { app.playlistPrompt != nil }, set: { if !$0 { app.playlistPrompt = nil } })) {
             if case .delete = app.playlistPrompt {
                 Button("Delete", role: .destructive) { app.confirmPlaylistPrompt() }
@@ -96,6 +96,18 @@ struct Sidebar: View {
             }
         }
         .listStyle(.sidebar)
+        .safeAreaInset(edge: .bottom) {
+            Button { app.showSettingsSheet = true } label: {
+                Label("Settings", systemImage: "gearshape")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(DS.muted)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 18).padding(.vertical, 10)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help("Settings (⌘,)")
+        }
     }
 }
 
