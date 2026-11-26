@@ -4,6 +4,13 @@ A personal Mac app for flutists: a ~437,000-piece searchable library (playable s
 via PDMX and The Session, plus classical PDFs via IMSLP), engraved with Verovio, that plays along, turns its own pages,
 follows you through the microphone, and shows fingerings.
 
+## Install (any Mac with macOS 15 or later, Apple Silicon or Intel)
+```sh
+curl -fsSL https://github.com/nizarmasri/FluteBook/releases/latest/download/install.sh | bash
+```
+This downloads the app and the music library (about 1.5 GB, unpacked to 2.1 GB), installs the app in ~/Applications and the
+library in ~/Library/Application Support/FluteBook, then opens FluteBook. Or download the files from the latest release yourself.
+
 ## Use
 - **Search** anything: title, composer, tune name, catalogue number (`bwv 1013`, `andersen op 30`). Typos are fine.
 - **Play to search**: press the mic next to the search field and play the opening of a tune (any key; a wrong
@@ -23,6 +30,7 @@ follows you through the microphone, and shows fingerings.
 
 ## Build
 ```sh
+scripts/make-release.sh    # universal app + compressed library in dist/ (for a GitHub release)
 scripts/build-library.sh   # resumable; writes ~/Library/Application Support/FluteBook/FluteLibrary.sqlite
 scripts/build-app.sh       # Release build, signs with scripts/.signing-identity, installs ~/Applications/FluteBook.app
 ```
