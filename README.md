@@ -264,7 +264,7 @@ Yes. Bluetooth page-turn pedals send arrow or Page Up/Down keys, and FluteBook r
 - **Audio:** AVAudioEngine samplers for the flute, the accompaniment and the metronome. A **YIN pitch detector** (Accelerate) and a **score follower** power Follow mode, and a transposition-invariant **melody index** of 272,000 openings powers Play to search.
 - **Library:** a single SQLite database with **FTS5** full-text search and a trigram typo fallback. Search typically takes 10–50 ms, and a score loads in about 30 ms (median, release build).
 - **Library builder** (Python): pulls each source, extracts the flute line or melody from full scores, places it in the flute's range, merges duplicate versions of a work, measures difficulty, and calculates performed length including repeats.
-- **Tested:** 44 pytest tests for the builder, 27 XCTest tests for the engine (pitch detection, score following, playback timing, search quality), plus automated end-to-end runs of the app. See [`docs/qa-log.md`](docs/qa-log.md).
+- **Tested:** a pytest suite for the builder, XCTest suites for the engine (pitch detection, score following, playback timing, search quality), plus automated end-to-end runs of the app. See [`docs/qa-log.md`](docs/qa-log.md).
 
 ## Build from source
 
