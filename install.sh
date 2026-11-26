@@ -13,10 +13,13 @@ if [ "${ver%%.*}" -lt 15 ]; then echo "FluteBook needs macOS 15 or later (this M
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 echo "Downloading FluteBook…"
-curl -fL --progress-bar -o "$TMP/FluteBook-macOS.zip" "$BASE/FluteBook-macOS.zip"
-echo "Downloading the music library (about 1.5 GB)…"
-curl -fL --progress-bar -o "$TMP/FluteLibrary.tar.xz" "$BASE/FluteLibrary.tar.xz"
+curl -fL --retry 3 --progress-bar -o "$TMP/FluteBook-macOS.zip" "$BASE/FluteBook-macOS.zip"
 curl -fsSL -o "$TMP/SHA256SUMS" "$BASE/SHA256SUMS"
+echo "Downloading the music library (about 1.5 GB, in parts)…"
+for part in $(awk '{print $2}' "$TMP/SHA256SUMS" | grep '^FluteLibrary.tar.xz.part-'); do
+  curl -fL --retry 3 --progress-bar -o "$TMP/$part" "$BASE/$part"
+done
+cat "$TMP"/FluteLibrary.tar.xz.part-* > "$TMP/FluteLibrary.tar.xz"
 (cd "$TMP" && shasum -a 256 -c SHA256SUMS)
 
 pkill -x FluteBook 2>/dev/null || true

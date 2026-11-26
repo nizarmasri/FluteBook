@@ -25,6 +25,9 @@ echo "compressing the library…"
 tar -cf - -C "${LIBRARY:h}" "${LIBRARY:t}" | xz -T0 -6 > "$DIST/FluteLibrary.tar.xz"
 
 cd "$DIST"
-shasum -a 256 FluteBook-macOS.zip FluteLibrary.tar.xz > SHA256SUMS
+# GitHub uploads of very large files time out easily: ship the library in ~400 MB parts (install.sh joins them)
+rm -f FluteLibrary.tar.xz.part-*(N)
+split -b 400m FluteLibrary.tar.xz FluteLibrary.tar.xz.part-
+shasum -a 256 FluteBook-macOS.zip FluteLibrary.tar.xz.part-* FluteLibrary.tar.xz > SHA256SUMS
 cp "$ROOT/install.sh" "$DIST/install.sh"
 ls -la "$DIST"
