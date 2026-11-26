@@ -1,0 +1,577 @@
+{
+ "source": "The Woodwind Fingering Guide — Basic Fingering Chart for Flute and Piccolo, © 1998–2005 Timothy Reichard (wfg.woodwind.org)",
+ "keys": {
+  "LT": "Left thumb (B key)",
+  "LTb": "Left thumb on B♭ lever",
+  "L1": "Left index",
+  "L2": "Left middle",
+  "L3": "Left ring",
+  "Gs": "Left pinky G♯ key",
+  "R1": "Right index",
+  "R2": "Right middle",
+  "R3": "Right ring",
+  "T1": "1st trill key (D)",
+  "T2": "2nd trill key (D♯)",
+  "RBb": "Right-hand B♭ side lever",
+  "Ds": "Right pinky E♭ key",
+  "Cs": "Right pinky C♯ roller",
+  "C": "Right pinky low C roller",
+  "B": "Right pinky low B key",
+  "Gz": "Gizmo key (B-foot)"
+ },
+ "notes": [
+  {
+   "midi": 59,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "R1",
+    "R2",
+    "R3",
+    "B"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 60,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "R1",
+    "R2",
+    "R3",
+    "C"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 61,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "R1",
+    "R2",
+    "R3",
+    "Cs"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 62,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 63,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "R1",
+    "R2",
+    "R3",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 64,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "R1",
+    "R2",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 65,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "R1",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 66,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "R3",
+    "Ds"
+   ],
+   "alternates": [
+    {
+     "keys": [
+      "LT",
+      "L1",
+      "L2",
+      "L3",
+      "R2",
+      "Ds"
+     ],
+     "note": "Trill fingering with E 4."
+    }
+   ]
+  },
+  {
+   "midi": 67,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 68,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "Gs",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 69,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 70,
+   "primary": [
+    "LT",
+    "L1",
+    "R1",
+    "Ds"
+   ],
+   "alternates": [
+    {
+     "keys": [
+      "LTb",
+      "L1",
+      "Ds"
+     ],
+     "note": "Basic, use in passages without B 4 or B 5."
+    },
+    {
+     "keys": [
+      "LT",
+      "L1",
+      "RBb",
+      "Ds"
+     ],
+     "note": "Trill fingering with B 4."
+    }
+   ]
+  },
+  {
+   "midi": 71,
+   "primary": [
+    "LT",
+    "L1",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 72,
+   "primary": [
+    "L1",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 73,
+   "primary": [
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 74,
+   "primary": [
+    "LT",
+    "L2",
+    "L3",
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 75,
+   "primary": [
+    "LT",
+    "L2",
+    "L3",
+    "R1",
+    "R2",
+    "R3",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 76,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "R1",
+    "R2",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 77,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "R1",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 78,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "R3",
+    "Ds"
+   ],
+   "alternates": [
+    {
+     "keys": [
+      "LT",
+      "L1",
+      "L2",
+      "L3",
+      "R2",
+      "Ds"
+     ],
+     "note": "Trill fingering with E 5."
+    }
+   ]
+  },
+  {
+   "midi": 79,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 80,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "Gs",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 81,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 82,
+   "primary": [
+    "LT",
+    "L1",
+    "R1",
+    "Ds"
+   ],
+   "alternates": [
+    {
+     "keys": [
+      "LTb",
+      "L1",
+      "Ds"
+     ],
+     "note": "Basic, use in passages without B 4 or B 5."
+    },
+    {
+     "keys": [
+      "LT",
+      "L1",
+      "RBb",
+      "Ds"
+     ],
+     "note": "Trill fingering with B 5."
+    }
+   ]
+  },
+  {
+   "midi": 83,
+   "primary": [
+    "LT",
+    "L1",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 84,
+   "primary": [
+    "L1",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 85,
+   "primary": [
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 86,
+   "primary": [
+    "LT",
+    "L2",
+    "L3",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 87,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "L3",
+    "Gs",
+    "R1",
+    "R2",
+    "R3",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 88,
+   "primary": [
+    "LT",
+    "L1",
+    "L2",
+    "R1",
+    "R2",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 89,
+   "primary": [
+    "LT",
+    "L1",
+    "L3",
+    "R1",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 90,
+   "primary": [
+    "LT",
+    "L1",
+    "L3",
+    "R3",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 91,
+   "primary": [
+    "L1",
+    "L2",
+    "L3",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 92,
+   "primary": [
+    "L2",
+    "L3",
+    "Gs",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 93,
+   "primary": [
+    "LT",
+    "L2",
+    "R1",
+    "Ds"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 94,
+   "primary": [
+    "LT",
+    "R1",
+    "T1"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 95,
+   "primary": [
+    "LT",
+    "L1",
+    "L3",
+    "T2"
+   ],
+   "alternates": []
+  },
+  {
+   "midi": 96,
+   "primary": [
+    "L1",
+    "L2",
+    "L3",
+    "Gs",
+    "R1"
+   ],
+   "alternates": [
+    {
+     "keys": [
+      "L1",
+      "L2",
+      "L3",
+      "Gs",
+      "R1",
+      "Gz"
+     ],
+     "note": "Basic with B-foot."
+    }
+   ]
+  },
+  {
+   "midi": 97,
+   "primary": [
+    "L2",
+    "Gs",
+    "R1"
+   ],
+   "alternates": [
+    {
+     "keys": [
+      "L2",
+      "Gs",
+      "R1",
+      "C"
+     ],
+     "note": "Alternate (fourth-octave chart)"
+    },
+    {
+     "keys": [
+      "L2",
+      "Gs",
+      "R1",
+      "R3",
+      "C"
+     ],
+     "note": "Alternate (fourth-octave chart)"
+    }
+   ]
+  },
+  {
+   "midi": 98,
+   "primary": [
+    "LT",
+    "L3",
+    "R1",
+    "R2",
+    "C"
+   ],
+   "alternates": [
+    {
+     "keys": [
+      "LT",
+      "L3",
+      "R1",
+      "R2",
+      "Ds"
+     ],
+     "note": "Alternate (fourth-octave chart)"
+    },
+    {
+     "keys": [
+      "LTb",
+      "R2",
+      "R3",
+      "Ds"
+     ],
+     "note": "Alternate (fourth-octave chart)"
+    }
+   ]
+  }
+ ]
+}

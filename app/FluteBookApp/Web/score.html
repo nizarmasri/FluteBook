@@ -1,0 +1,203 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --paper: #FAF8F3; --ink: #1D1D1F; --muted: #8A8780; --accent: #0F766E; --accent-soft: rgba(15,118,110,0.16);
+    --page-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06); --gap: 28px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #111214; --ink: #E7E5E0; --muted: #85837E; --accent: #2DD4BF; --accent-soft: rgba(45,212,191,0.18);
+            --page-shadow: none; }
+  }
+  html, body { margin: 0; padding: 0; height: 100%; background: var(--paper); color: var(--ink);
+               font: 12px -apple-system, BlinkMacSystemFont, sans-serif; -webkit-user-select: none; overflow: hidden; }
+  #spread { position: absolute; inset: 0; display: flex; gap: var(--gap); justify-content: center; align-items: stretch;
+            padding: 18px 28px 76px 28px; box-sizing: border-box; }
+  .slot { position: relative; flex: 1 1 0; max-width: var(--slotw, 50%); display: flex; flex-direction: column; min-width: 0; }
+  .slot .label { height: 18px; font-size: 11px; letter-spacing: .02em; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+  .slot .label .next { color: var(--accent); font-weight: 600; opacity: 0; transition: opacity .25s; }
+  .slot.is-next .label .next { opacity: 1; }
+  .slot .page { position: relative; flex: 1; transition: opacity .28s ease; }
+  .slot .page svg { width: 100%; height: 100%; display: block; }
+  .slot.fading .page { opacity: 0; }
+  .slot.current .label { color: var(--ink); }
+  #scroll { position: absolute; inset: 0; overflow-y: auto; padding: 18px 0 120px 0; box-sizing: border-box; display: none;
+            scroll-behavior: smooth; }
+  #scroll .page { max-width: var(--colw, 1100px); margin: 0 auto 8px auto; }
+  #scroll .page svg { width: 100%; height: auto; display: block; }
+  body.mode-scroll #spread { display: none; }
+  body.mode-scroll #scroll { display: block; }
+  svg .definition-scale { color: var(--ink) !important; fill: var(--ink); }
+  g.note.fb-cur, g.note.fb-cur * { fill: var(--accent) !important; color: var(--accent) !important; stroke: var(--accent); }
+  g.note.fb-start, g.note.fb-start * { fill: var(--accent) !important; color: var(--accent) !important; }
+  g.note.fb-start > .notehead { filter: drop-shadow(0 0 2px var(--accent)); }
+  g.measure.fb-loop > g.staff > path { stroke: var(--accent) !important; }
+  g.note { cursor: pointer; }
+  g.measure.fb-flag > g.staff > path { stroke: #E8913A !important; stroke-width: 18px; }
+  g.measure.fb-flag { color: #E8913A; }
+  .halo { position: absolute; pointer-events: none; border-radius: 10px; background: var(--accent-soft);
+          transition: left .12s linear, top .12s linear, width .12s, height .12s, opacity .2s; opacity: 0; }
+  .lyric, g.verse { opacity: .85; }
+</style>
+</head>
+<body class="mode-spread">
+<div id="spread">
+  <div class="slot" id="slotA"><div class="label"><span class="num"></span><span class="next">next</span></div><div class="page"></div><div class="halo"></div></div>
+  <div class="slot" id="slotB"><div class="label"><span class="num"></span><span class="next">next</span></div><div class="page"></div><div class="halo"></div></div>
+</div>
+<div id="scroll"></div>
+<script>
+'use strict';
+const post = (m) => { try { window.webkit.messageHandlers.fb.postMessage(m); } catch (e) {} };
+const $ = (id) => document.getElementById(id);
+const fb = {
+  pages: [], mode: 'spread', slots: [null, null], current: 1, curId: null, startId: null, spreadCount: 2,
+  // Report the drawable page size for the current window; Swift lays the score out to exactly this size.
+  measure() {
+    const mode = this.mode;
+    document.body.className = 'mode-' + mode;
+    let w, h, spread = 1;
+    if (mode === 'scroll') {
+      w = Math.min(window.innerWidth - 64, 1100); h = window.innerHeight;
+    } else {
+      spread = window.innerWidth >= 1000 ? 2 : 1;
+      this.spreadCount = spread;
+      $('slotB').style.display = spread === 1 ? 'none' : '';
+      document.documentElement.style.setProperty('--slotw', spread === 1 ? '100%' : '50%');
+      const r = $('slotA').querySelector('.page').getBoundingClientRect();
+      w = r.width; h = r.height;
+    }
+    post({ type: 'size', w: Math.floor(w), h: Math.floor(h), spread, mode });
+  },
+  setMode(mode) { this.mode = mode; this.measure(); },
+  setPages(pages, mode, spreadCount) {
+    this.pages = pages; this.mode = mode; this.spreadCount = spreadCount || 1;
+    document.body.className = 'mode-' + mode;
+    $('slotB').style.display = this.spreadCount === 1 ? 'none' : '';
+    document.documentElement.style.setProperty('--slotw', this.spreadCount === 1 ? '100%' : '50%');
+    if (mode === 'scroll') {
+      $('scroll').innerHTML = pages.map((p, i) => `<div class="page" data-page="${i + 1}">${p}</div>`).join('');
+    } else {
+      this.slots = [null, null];
+      $('slotA').querySelector('.page').innerHTML = ''; $('slotB').querySelector('.page').innerHTML = '';
+      this.showSpread(Math.max(1, Math.min(this.current || 1, pages.length)), true);
+    }
+    this.reapply();
+    post({ type: 'ready', pages: pages.length, visible: this.visiblePages() });
+  },
+  flagged: [],
+  flag(ns) { this.flagged = ns; this.applyFlags(); },
+  applyFlags() {
+    document.querySelectorAll('g.measure.fb-flag').forEach(e => e.classList.remove('fb-flag'));
+    this.flagged.forEach(n => document.querySelectorAll(`g.measure[data-n="${CSS.escape(String(n))}"]`).forEach(e => e.classList.add('fb-flag')));
+  },
+  reapply() {
+    this.applyFlags();
+    if (this.startId) this.markStart(this.startId);
+    if (this.curId) this.highlight(this.curId, null, true);
+  },
+  fill(slotIdx, page, animate) {
+    const slot = slotIdx === 0 ? $('slotA') : $('slotB');
+    if (this.slots[slotIdx] === page) return;
+    this.slots[slotIdx] = page;            // state first: highlight() may run before the fade finishes
+    const apply = () => {
+      if (this.slots[slotIdx] !== page) return;
+      slot.querySelector('.page').innerHTML = page ? this.pages[page - 1] : '';
+      slot.querySelector('.num').textContent = page && this.pages.length > 1 ? `Page ${page} of ${this.pages.length}` : '';
+      slot.classList.remove('fading');
+      this.markSlots();
+      this.reapply();
+      post({ type: 'visible', visible: this.visiblePages() });
+    };
+    if (animate) { slot.classList.add('fading'); setTimeout(apply, 180); } else { apply(); }
+  },
+  markSlots() {
+    [$('slotA'), $('slotB')].forEach((el, i) => {
+      el.classList.toggle('current', this.slots[i] === this.current && this.spreadCount > 1);
+      el.classList.toggle('is-next', this.spreadCount > 1 && this.slots[i] === this.current + 1);
+    });
+  },
+  showSpread(page, instant) {
+    const p = Math.max(1, Math.min(page, this.pages.length || 1));
+    this.current = p;
+    this.fill(0, p, !instant);
+    if (this.spreadCount > 1) this.fill(1, p + 1 <= this.pages.length ? p + 1 : null, !instant);
+    this.markSlots();
+  },
+  // Rolling turns: when the player reaches the page in one slot, the other slot quietly becomes the next page.
+  focusPage(page) {
+    if (this.mode !== 'spread' || !page) return;
+    if (this.spreadCount === 1) { if (this.slots[0] !== page) { this.current = page; this.fill(0, page, true); } return; }
+    const i = this.slots.indexOf(page);
+    if (i === -1) { this.showSpread(page, false); return; }
+    if (this.current === page) return;
+    this.current = page;
+    this.markSlots();
+    const other = 1 - i;
+    if (page + 1 <= this.pages.length && this.slots[other] !== page + 1) {
+      clearTimeout(this._roll);
+      this._roll = setTimeout(() => { if (this.current === page) this.fill(other, page + 1, true); }, 400);
+    }
+  },
+  noteEls(id) { return id ? document.querySelectorAll(`g.note[id="${CSS.escape(id)}"]`) : []; },
+  highlight(id, page, quiet) {
+    document.querySelectorAll('g.note.fb-cur').forEach(e => e.classList.remove('fb-cur'));
+    this.curId = id;
+    if (!id) { this.hideHalo(); return; }
+    if (this.mode === 'spread' && page && !quiet) this.focusPage(page);
+    const els = this.noteEls(id);
+    els.forEach(e => e.classList.add('fb-cur'));
+    const el = els[0];
+    if (!el) return;
+    if (this.mode === 'scroll' && !quiet) this.keepInView(el);
+    this.halo(el);
+  },
+  halo(el) {
+    const m = el.closest('g.measure') || el;
+    document.querySelectorAll('.halo').forEach(h => h.style.opacity = 0);
+    const slot = el.closest('.slot');
+    if (!slot) return;
+    const h = slot.querySelector('.halo');
+    const r = m.getBoundingClientRect(), sr = slot.getBoundingClientRect();
+    h.style.left = (r.left - sr.left - 6) + 'px'; h.style.top = (r.top - sr.top - 6) + 'px';
+    h.style.width = (r.width + 12) + 'px'; h.style.height = (r.height + 12) + 'px'; h.style.opacity = 1;
+  },
+  hideHalo() { document.querySelectorAll('.halo').forEach(h => h.style.opacity = 0); },
+  keepInView(el) {
+    const s = $('scroll');
+    const sys = el.closest('g.system') || el;
+    const r = sys.getBoundingClientRect();
+    const h = s.clientHeight;
+    if (r.top < h * 0.1 || r.bottom > h * 0.62) s.scrollBy({ top: r.top - h * 0.28, behavior: 'smooth' });
+  },
+  markStart(id) {
+    this.startId = id;
+    document.querySelectorAll('g.note.fb-start').forEach(e => e.classList.remove('fb-start'));
+    this.noteEls(id).forEach(e => e.classList.add('fb-start'));
+  },
+  turn(delta) {
+    if (this.mode === 'scroll') { const s = $('scroll'); s.scrollBy({ top: delta * s.clientHeight * 0.8, behavior: 'smooth' }); return; }
+    const step = this.spreadCount;
+    const shown = this.slots.filter(Boolean);
+    const first = shown.length ? Math.min(...shown) : 1;
+    const target = Math.max(1, Math.min(first + delta * step, Math.max(1, this.pages.length - step + 1)));
+    this.showSpread(target, false);
+    post({ type: 'visible', visible: this.visiblePages() });
+  },
+  goto(page) { if (this.mode === 'spread') this.showSpread(page, false); else { const el = document.querySelector(`#scroll .page[data-page="${page}"]`); if (el) el.scrollIntoView({ behavior: 'smooth' }); } },
+  visiblePages() { return this.mode === 'scroll' ? this.pages.map((_, i) => i + 1) : this.slots.filter(Boolean).sort((a, b) => a - b); },
+};
+document.addEventListener('click', (ev) => {
+  const n = ev.target.closest && ev.target.closest('g.note');
+  if (n) post({ type: 'tapNote', id: n.id });
+});
+let resizeTimer = null;
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => fb.measure(), 160); });
+window.fb = fb;
+post({ type: 'loaded' });
+</script>
+</body>
+</html>
